@@ -33,18 +33,22 @@ env:
 
 permissions:
   contents: read
-  packages: write
-  security-events: write
 
 jobs:
   scan:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      security-events: write
     outputs:
       image-digest: ${{ steps.publish.outputs.digest }}
       image-tags: ${{ steps.meta.outputs.tags }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
